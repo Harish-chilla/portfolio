@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harish Chilla | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+}
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:1.6rem;
+    font-weight:700;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+section{
+    padding:100px 10%;
+}
+
+/* Hero Section */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.hero-image img{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #38bdf8;
+    box-shadow:0 0 30px rgba(56,189,248,0.4);
+    transition:0.3s;
+}
+
+.hero-image img:hover{
+    transform:scale(1.05);
+}
+
+.hero-content{
+    max-width:650px;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:4rem;
+}
+
+.hero-content h1 span{
+    color:#38bdf8;
+}
+
+.hero-content h2{
+    margin-top:15px;
+    font-size:1.8rem;
+    color:#94a3b8;
+}
+
+.hero-content p{
+    margin:20px auto;
+    line-height:1.8;
+}
+
+/* Buttons */
+
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:12px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    background:#38bdf8;
+    color:#000;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Titles */
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.5rem;
+    color:#38bdf8;
+}
+
+/* About */
+
+.about{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    line-height:1.9;
+}
+
+/* Projects */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+}
+
+.project-card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.project-card ul{
+    margin-top:10px;
+    padding-left:20px;
+}
+
+.project-card li{
+    margin-bottom:8px;
+    color:#cbd5e1;
+}
+
+.project-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#38bdf8;
+    color:#000;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:600;
+    transition:0.3s ease;
+}
+
+.project-btn:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+/* Skills */
+
+.skills-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.skill-card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+}
+
+.skill-card h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:1.2rem;
+}
+
+.skill-card p{
+    color:#cbd5e1;
+    margin:8px 0;
+}
+
+/* Certificates */
+
+.certificates-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.certificate-card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.certificate-card:hover{
+    transform:translateY(-8px);
+}
+
+.certificate-card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.certificate-card p{
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+.certificate-card a{
+    display:inline-block;
+    padding:10px 20px;
+    background:#38bdf8;
+    color:#000;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:600;
+}
+
+.certificate-card a:hover{
+    opacity:0.9;
+}
+
+/* Contact */
+
+.contact{
+    text-align:center;
+}
+
+.contact a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+/* Social Links */
+
+.socials{
+    margin-top:20px;
+}
+
+.socials a{
+    color:#38bdf8;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:1.1rem;
+}
+
+.socials a:hover{
+    color:white;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    padding:30px;
+    background:#020617;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .hero-container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-image img{
+        width:250px;
+        height:250px;
+    }
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .hero-content h2{
+        font-size:1.2rem;
+    }
+
+    nav ul{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">Harish Chilla</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#certifications">Certifications</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+    <div class="hero-container">
+
+        <div class="hero-image">
+            <img src="images/Harish.jpeg" alt="Harish Chilla">
+        </div>
+
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Harish Chilla</span></h1>
+
+            <h2 id="typing"></h2>
+
+            <p>
+                Computer Science student at VIT-AP University passionate about
+                Software Development, Data Analytics, Power BI, and Web Technologies.
+                I enjoy building responsive applications and transforming data into actionable insights.
+            </p>
+
+            <a href="#projects" class="btn">View Projects</a>
+            
+
+            <div class="socials">
+                <a href="https://github.com/Harish-chilla" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/harish-chilla-511bba379/" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <h3>Programming Languages</h3>
+            <p>
+                C<br>
+                C++<br>
+                Python<br>
+                JavaScript
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Web Development</h3>
+            <p>
+                HTML<br>
+                CSS
+                
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Databases</h3>
+            <p>
+                MySQL
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Data Analytics</h3>
+            <p>
+                Power BI<br>
+                Data Visualization<br>
+                Dashboard Design<br>
+                Data Analysis
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Tools</h3>
+            <p>
+                Git<br>
+                GitHub<br>
+                VS Code
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project-card">
+    <h3>E-Commerce Website Frontend</h3>
+
+    <p>
+        Developed a responsive e-commerce website featuring product listings,
+        shopping cart functionality, and a modern user interface using HTML,
+        CSS, and JavaScript.
+    </p>
+
+    <a href="https://github.com/Harish-chilla/E-commerce_frontend"
+       target="_blank"
+       class="project-btn">
+       View Project
+    </a>
+</div>
+
+
+<div class="project-card">
+    <h3>Credit Card Financial Dashboard</h3>
+
+    <p>
+        Designed a Power BI dashboard to analyze credit card transactions,
+        customer behavior, revenue trends, and key financial metrics.
+    </p>
+
+    <a href="https://github.com/Harish-chilla/YOUR-REPOSITORY-NAME"
+       target="_blank"
+       class="project-btn">
+       View Project
+    </a>
+</div>
+
+<div class="project-card">
+    <h3>Data Jobs Dashboard</h3>
+
+    <p>
+        Created an interactive dashboard that explores job market trends,
+        salaries, job roles, and skill requirements in the data industry.
+    </p>
+
+    <a href="https://github.com/Harish-chilla/Data_jobs_Dashboard_project1"
+       target="_blank"
+       class="project-btn">
+       View Project
+    </a>
+</div>
+
+</div>
+</section>
+
+<section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+
+    <div class="certificates-container">
+
+        <div class="certificate-card">
+            <h3>Data Analytics Job Simulation</h3>
+            <p>Deloitte (Forage)</p>
+            <a href="certificates/delliote.pdf" target="_blank">
+                View Credential
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <h3>Data Visualisation: Empowering Business with Effective Insights</h3>
+            <p>Tata (Forage)</p>
+            <a href="certificates/TATA.pdf" target="_blank">
+                View Credential
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <h3>Power BI for Beginners</h3>
+            <p>Business Intelligence & Data Visualization</p>
+            <a href="certificates/power Bi.pdf" target="_blank">
+                View Credential
+            </a>
+        </div>
+
+        <div class="certificate-card">
+            <h3>Python Skill Up</h3>
+            <p>Python Programming Fundamentals</p>
+            <a href="certificates/python.pdf" target="_blank">
+                View Credential
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact</h2>
+
+<div class="contact">
+<p>Email:</p>
+<p>
+<a href="mailto:harishchilla2004@gmail.com">
+harishchilla2004@gmail.com
+</a>
+</p>
+
+<br>
+
+<p>
+<a href="https://github.com/Harish-chilla" target="_blank">
+GitHub Profile
+</a>
+</p>
+
+<p>
+<a href="https://www.linkedin.com/in/harish-chilla-511bba379/" target="_blank">
+LinkedIn Profile
+</a>
+</p>
+
+</div>
+</section>
+
+<div class="footer">
+© 2026 Harish Chilla | Portfolio Website
+</div>
+
+<script>
+const roles = [
+"Data Analyst",
+"Power BI Enthusiast",
+"Web Developer"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+
+const typing = document.getElementById("typing");
+
+function typeEffect(){
+
+if(charIndex < roles[roleIndex].length){
+typing.textContent += roles[roleIndex].charAt(charIndex);
+charIndex++;
+setTimeout(typeEffect,100);
+}
+else{
+setTimeout(eraseEffect,1500);
+}
+}
+
+function eraseEffect(){
+
+if(charIndex > 0){
+typing.textContent =
+roles[roleIndex].substring(0,charIndex-1);
+charIndex--;
+setTimeout(eraseEffect,50);
+}
+else{
+roleIndex=(roleIndex+1)%roles.length;
+setTimeout(typeEffect,300);
+}
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
